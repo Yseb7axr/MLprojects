@@ -1,7 +1,4 @@
-# ============================================================
-# 1. IMPORT LIBRARIES
-# ============================================================
-
+# IMPORT LIBRARIES
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -38,10 +35,8 @@ from sklearn.metrics import (
 sns.set_theme(style="whitegrid")
 plt.rcParams['figure.figsize'] = (8, 5)
 
-
-# ============================================================
-# 2. LOAD DATASET
-# ============================================================
+ 
+# LOAD DATASET 
 
 df = pd.read_csv("C:/Users/Joeseb7a.DESKTOP-O58PJ04/Downloads/bank-full.csv", sep=';')
 
@@ -55,11 +50,9 @@ print(df.head())
 print("\nDataset Shape:")
 print(df.shape)
 
-
-# ============================================================
-# 3. EXPLORATORY DATA ANALYSIS (EDA)
-# ============================================================
-
+ 
+#EXPLORATORY DATA ANALYSIS (EDA)
+ 
 print("\nDataset Information:")
 df.info()
 
@@ -79,9 +72,8 @@ print("\nTarget Percentage:")
 print(df['y'].value_counts(normalize=True) * 100)
 
 
-# ============================================================
-# 4. TARGET DISTRIBUTION VISUALIZATION
-# ============================================================
+
+# TARGET DISTRIBUTION VISUALIZATION
 
 plt.figure(figsize=(7, 5))
 
@@ -101,9 +93,9 @@ plt.tight_layout()
 plt.show()
 
 
-# ============================================================
-# 5. DATA PREPROCESSING
-# ============================================================
+ 
+# DATA PREPROCESSING
+ 
 
 # Remove duplicated rows if they exist
 df = df.drop_duplicates().copy()
@@ -135,11 +127,7 @@ print(numerical_features)
 print("\nCategorical Features:")
 print(categorical_features)
 
-
-# ============================================================
-# 6. TRAIN TEST SPLIT
-# ============================================================
-
+ #TRAIN TEST SPLIT
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -152,10 +140,8 @@ print("\nTraining Shape:", X_train.shape)
 print("Testing Shape:", X_test.shape)
 
 
-# ============================================================
-# 7. BUILD PREPROCESSING PIPELINES
-# ============================================================
 
+# BUILD PREPROCESSING PIPELINES
 # Numerical preprocessing
 numerical_pipeline = Pipeline(steps=[
 
@@ -194,9 +180,9 @@ preprocessor = ColumnTransformer(
 )
 
 
-# ============================================================
-# 8. BUILD LOGISTIC REGRESSION MODEL
-# ============================================================
+ 
+# BUILD LOGISTIC REGRESSION MODEL
+ 
 
 model = Pipeline(steps=[
 
@@ -210,9 +196,9 @@ model = Pipeline(steps=[
 ])
 
 
-# ============================================================
-# 9. TRAIN MODEL
-# ============================================================
+ 
+# TRAIN MODEL
+ 
 
 print("\nTraining Logistic Regression Model...")
 
@@ -221,10 +207,9 @@ model.fit(X_train, y_train)
 print("Model Trained Successfully!")
 
 
-# ============================================================
-# 10. MAKE PREDICTIONS
-# ============================================================
-
+ 
+# MAKE PREDICTIONS
+ 
 # Predicted classes
 y_pred = model.predict(X_test)
 
@@ -232,9 +217,8 @@ y_pred = model.predict(X_test)
 y_prob = model.predict_proba(X_test)[:, 1]
 
 
-# ============================================================
-# 11. MODEL EVALUATION
-# ============================================================
+
+# MODEL EVALUATION
 
 accuracy = accuracy_score(y_test, y_pred)
 
@@ -267,9 +251,9 @@ pr_auc = average_precision_score(
 )
 
 
-# ============================================================
-# 12. RESULTS SUMMARY DATAFRAME
-# ============================================================
+ 
+# RESULTS SUMMARY DATAFRAME
+ 
 
 results = pd.DataFrame({
 
@@ -311,9 +295,9 @@ print(
 )
 
 
-# ============================================================
-# 13. CONFUSION MATRIX
-# ============================================================
+ 
+# CONFUSION MATRIX
+ 
 
 cm = confusion_matrix(y_test, y_pred)
 
@@ -336,9 +320,9 @@ plt.tight_layout()
 plt.show()
 
 
-# ============================================================
-# 14. ROC CURVE
-# ============================================================
+ 
+# ROC CURVE
+ 
 
 RocCurveDisplay.from_predictions(
     y_test,
@@ -352,9 +336,9 @@ plt.tight_layout()
 plt.show()
 
 
-# ============================================================
-# 15. PRECISION-RECALL CURVE
-# ============================================================
+ 
+# PRECISION-RECALL CURVE
+ 
 
 PrecisionRecallDisplay.from_predictions(
     y_test,
@@ -367,10 +351,8 @@ plt.grid(alpha=0.3)
 plt.tight_layout()
 plt.show()
 
-
-# ============================================================
-# 16. FINAL MODEL SUMMARY
-# ============================================================
+ # FINAL MODEL SUMMARY
+ 
 
 print("\n" + "=" * 60)
 print("FINAL PROJECT SUMMARY")
